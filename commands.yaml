@@ -1,0 +1,21 @@
+commands:
+  - name: remote
+    description: Toont een begroeting in PowerShell
+    shell: powershell
+    script: Write-Output "remote"
+
+  - name: sub
+    description: Systeemcommando's
+    commands:
+      - name: ddddaat
+        description: Toont de huidige datum
+        shell: powershell
+        script: Get-Date
+      - name: files
+        description: Toont bestanden in de huidige map
+        shell: bash
+        script: ls
+      - name: vrije-ruimte
+        description: Toont de vrije schijfruimte
+        shell: powershell
+        script: Get-PSDrive -PSProvider FileSystem | Select-Object Name, Free
